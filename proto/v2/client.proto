@@ -1,0 +1,132 @@
+syntax = "proto3";
+
+package birdtalk.v2;
+
+option go_package = "birdtalk/v2/pb;pb";
+
+import "v2/auth.proto";
+import "v2/chat.proto";
+import "v2/file.proto";
+import "v2/user.proto";
+
+// 业务域：入口按此字段做第一层分发，老客户端不传默认为 IM
+enum BizDomain {
+  BIZ_DOMAIN_UNSPECIFIED = 0;
+  BIZ_DOMAIN_IM = 1;
+  BIZ_DOMAIN_COMMUNITY = 2;
+  BIZ_DOMAIN_SYSTEM = 3;
+}
+
+enum ComMsgType {
+  MSG_T_UNUSED = 0;
+  MSG_T_HELLO = 1;
+  MSG_T_HEARTBEAT = 2;
+  MSG_T_ERROR = 3;
+  MSG_T_KEY_EXCHANGE = 4;
+  MSG_T_AUTH = 5;
+  MSG_T_CHAT = 11;
+  MSG_T_CHAT_REPLY = 12;
+  MSG_T_SYNC_QUERY = 13;
+  MSG_T_SYNC_RESULT = 14;
+  MSG_T_STATE_EVENT = 15;
+  MSG_T_PUSH_NOTIFY = 16;
+  MSG_T_FILE_REQ = 21;
+  MSG_T_FILE_RESP = 22;
+  MSG_T_USER_OP = 31;
+  MSG_T_USER_OP_RET = 32;
+  MSG_T_FRIEND_OP = 33;
+  MSG_T_FRIEND_OP_RET = 34;
+  MSG_T_GROUP_OP = 35;
+  MSG_T_GROUP_OP_RET = 36;
+  MSG_T_EXT = 100;
+}
+
+enum ErrCode {
+  ERR_NONE = 0;
+  ERR_VERSION = 1;            // 协议版本不匹配
+  ERR_KEY_PRINT = 2;
+  ERR_REDIRECT = 3;
+  ERR_WRONG_PWD = 4;
+  ERR_WRONG_CODE = 5;
+  ERR_PUB_PRINT = 6;          // 公钥指纹不存在/不匹配（兼容 v1 ERR_RSA_PRINT=6）
+  ERR_TEMP_KEY = 7;
+  ERR_ENC_TYPE = 8;
+  ERR_SERVER_INSIDE = 9;
+  ERR_STAGE = 10;
+  ERR_PUBLIC_KEY = 11;
+  ERR_KEY_CONFLICT = 12;
+  ERR_CHECK_DATA = 13;
+  ERR_MSG_CONTENT = 14;
+  ERR_NOT_LOGIN = 15;
+  ERR_NOT_PERMISSION = 16;
+  ERR_DISABLED = 17;
+  ERR_DELETED = 18;
+  ERR_EMAIL = 19;
+  ERR_PHONE = 20;
+  ERR_NOT_FRIEND = 21;
+  ERR_RATE_LIMIT = 22;        // 用户/IP/机器人配额超限
+  ERR_BUSY = 23;              // 有界队列或下游熔断
+  ERR_OWNER_EPOCH_STALE = 24; // 归属已切换，需刷新归属路由
+  ERR_OWNER_UNAVAILABLE = 25; // 归属查询失败或归属机房不可达
+  ERR_IDEMPOTENT_REPLAY = 26; // 重复 sender_msg_id，原 msg_id 在 params
+  ERR_BIZ_UNSUPPORTED = 27;   // 未知 biz_type / biz_domain
+}
+
+message MsgError {
+  int32 code = 1;             // ErrCode
+  string detail = 2;
+  int64 send_id = 3 [jstype = JS_STRING];
+  int64 msg_id = 4 [jstype = JS_STRING];
+  map<string, string> params = 9; // min_version/max_version/owner_id/msg_id 等
+}
+
+message OwnerRef {
+  string owner_id = 1;        // 如 cn_hz:p2p_conv:100086
+  uint64 owner_epoch = 2;
+}
+
+// 通用信封：WSS 帧为 [4 字节大端长度][Msg 序列化字节]
+message Msg {
+  int32 version = 1;                        // 协议版本，v2 = 2
+  BizDomain biz_domain = 2;
+  int64 tm = 3 [jstype = JS_STRING];
+  ComMsgType msg_type = 4;
+  int32 sub_type = 5;                       // MSG_T_EXT 时由扩展模块定义
+  string request_id = 6;
+  int64 key_print = 7 [jstype = JS_STRING]; // 0=不加密；非0=应用密钥指纹
+  OwnerRef owner = 8;
+  oneof body {
+    bytes cipher = 11;                      // 密钥协商后二次加密的 MsgPlain 字节流
+    MsgPlain plain = 12;
+  }
+}
+
+message MsgPlain {
+  oneof message {
+    MsgHello hello = 1;
+    MsgHeartBeat heartbeat = 2;
+    MsgError error = 3;
+    MsgKeyExchange key_exchange = 4;
+    MsgAuth auth = 5;
+    MsgAuthResult auth_result = 6;
+
+    ChatMessage chat = 11;
+    ChatReply chat_reply = 12;
+    SyncQuery sync_query = 13;
+    SyncResult sync_result = 14;
+    StateEvent state_event = 15;
+    PushNotify push_notify = 16;
+
+    FileReq file_req = 21;
+    FileResp file_resp = 22;
+
+    UserOpReq user_op = 31;
+    UserOpResult user_op_ret = 32;
+    FriendOpReq friend_op = 33;
+    FriendOpResult friend_op_ret = 34;
+    GroupOpReq group_op = 35;
+    GroupOpResult group_op_ret = 36;
+
+    bytes ext_payload = 100;
+  }
+}

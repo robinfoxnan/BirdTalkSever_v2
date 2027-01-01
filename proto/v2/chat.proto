@@ -1,0 +1,148 @@
+syntax = "proto3";
+
+package birdtalk.v2;
+
+option go_package = "birdtalk/v2/pb;pb";
+
+import "v2/user.proto";
+
+enum ChatType {
+  CHAT_TYPE_NONE = 0;
+  CHAT_TYPE_P2P = 1;
+  CHAT_TYPE_GROUP = 2;
+  CHAT_TYPE_SYSTEM = 3;
+}
+
+enum BizType {
+  BIZ_TEXT = 0;
+  BIZ_IMAGE = 1;
+  BIZ_VOICE = 2;
+  BIZ_VIDEO = 3;
+  BIZ_FILE = 4;
+  BIZ_RECALL = 5;                // 撤回：控制记录，不占新消息序号
+  BIZ_KEY_EXCHANGE = 6;          // 会话密钥协商
+  BIZ_SYSTEM_NOTICE = 7;         // 群成员变更/解散等系统通知；sub_type = GroupOperationType
+  BIZ_GROUP_NOTICE = 8;          // 群公告与群信息变更；sub_type = GroupOperationType
+  BIZ_PLUGIN = 100;              // sub_type 区分插件
+}
+
+enum EncryptType {
+  ENC_PLAIN = 0;
+  ENC_CUSTOM = 1;
+  ENC_CHACHA20 = 2;
+  ENC_TWOFISH = 3;
+  ENC_AES = 4;
+}
+
+enum MsgPriority {
+  PRIORITY_LOW = 0;
+  PRIORITY_NORMAL = 1;
+  PRIORITY_HIGH = 2;
+}
+
+message ConversationKey {
+  ChatType chat_type = 1;
+  int64 peer_uid = 2 [jstype = JS_STRING];   // P2P 对方 uid；自己发自己时等于自己
+  int64 group_id = 3 [jstype = JS_STRING];   // 群聊 gid
+}
+
+message ChatMessage {
+  int64 sender_msg_id = 1 [jstype = JS_STRING]; // 终端雪花 ID，必填，用于幂等
+  int64 msg_id = 2 [jstype = JS_STRING];        // 服务端归属单元分配，Accepted 时返回
+  int64 from_uid = 3 [jstype = JS_STRING];
+  ConversationKey conv = 4;
+  int64 tm = 5 [jstype = JS_STRING];            // 服务端受理时间
+  string device_id = 6;
+  int64 terminal_session_id = 7 [jstype = JS_STRING];
+  BizType biz_type = 8;
+  int32 sub_type = 9;                           // 群通知/成员变更时取 GroupOperationType
+  bytes payload = 10;                           // 文本/媒体 JSON/二进制；端到端加密时为密文
+  MsgPriority priority = 11;
+  int64 ref_msg_id = 12 [jstype = JS_STRING];   // 引用/撤回目标
+  EncryptType enc_type = 13;
+  int64 key_print = 14 [jstype = JS_STRING];
+  int64 to_uid = 15 [jstype = JS_STRING];       // 私聊=接收方；群聊上行=0；群聊下行=目标成员
+  map<string, string> params = 30;              // 文件 resource_id、short_url、notice_action 等
+}
+
+message ChatReply {
+  int64 msg_id = 1 [jstype = JS_STRING];
+  int64 sender_msg_id = 2 [jstype = JS_STRING];
+  string result = 3;                            // accepted / rejected
+  string detail = 4;
+  int64 accepted_tm = 5 [jstype = JS_STRING];
+  int64 delivered_tm = 6 [jstype = JS_STRING];
+  int64 read_tm = 7 [jstype = JS_STRING];
+  ConversationKey conv = 8;
+  map<string, string> params = 30;
+}
+
+enum SyncDirection {
+  SYNC_FORWARD = 0;
+  SYNC_BACKWARD = 1;
+  SYNC_BETWEEN = 2;
+}
+
+enum QueryDataType {
+  QUERY_CHAT_DATA = 0;
+  QUERY_CHAT_REPLY = 1;
+  QUERY_FRIEND_OP = 2;
+  QUERY_GROUP_OP = 3;
+  QUERY_STATE_EVENT = 4;
+}
+
+message SyncQuery {
+  QueryDataType query_type = 1;
+  ChatType chat_type = 2;
+  ConversationKey conv = 3;
+  SyncDirection direction = 4;
+  int64 from_msg_id = 5 [jstype = JS_STRING];   // 游标（不含）
+  int64 to_msg_id = 6 [jstype = JS_STRING];     // BETWEEN 上界
+  int32 limit = 7;                              // 默认 100，上限 200
+  map<string, string> params = 30;              // device_sync_cursor、known_high_watermark
+}
+
+message SyncResult {
+  QueryDataType query_type = 1;
+  ConversationKey conv = 2;
+  SyncDirection direction = 3;
+  int64 high_watermark = 4 [jstype = JS_STRING];
+  bool has_more = 5;
+  repeated ChatMessage chat_list = 11;
+  repeated ChatReply reply_list = 12;
+  repeated StateEvent state_list = 13;
+  repeated FriendOpResult friend_op_list = 14;
+  repeated GroupOpResult group_op_list = 15;
+  map<string, string> params = 30;              // gap_reason: deleted|permission|cutoff
+}
+
+enum StateEventType {
+  STATE_UNSPECIFIED = 0;
+  STATE_DELIVERED = 1;
+  STATE_READ = 2;               // 也可提交会话级已读位置 read_position
+  STATE_RECALL = 3;
+  STATE_DELETE = 4;             // 服务端删除为墓碑
+  STATE_PERMISSION_CHANGED = 5;
+  STATE_KICK_OFFLINE = 6;       // 强制下线，携带 terminal_session_id
+}
+
+message StateEvent {
+  int64 event_id = 1 [jstype = JS_STRING];      // 雪花 ID，幂等与排序
+  StateEventType type = 2;
+  int64 msg_id = 3 [jstype = JS_STRING];        // 目标消息（已读位置时为 0）
+  int64 read_position = 4 [jstype = JS_STRING]; // 会话级已读位置，防回退
+  ConversationKey conv = 5;
+  int64 from_uid = 6 [jstype = JS_STRING];
+  int64 tm = 7 [jstype = JS_STRING];
+  int64 terminal_session_id = 8 [jstype = JS_STRING];
+  map<string, string> params = 30;
+}
+
+message PushNotify {
+  int64 msg_id = 1 [jstype = JS_STRING];
+  ConversationKey conv = 2;
+  BizType biz_type = 3;
+  int64 visible_position = 4 [jstype = JS_STRING]; // 提示客户端来拉取的位点
+  int64 tm = 5 [jstype = JS_STRING];
+  string owner_id = 6;
+}

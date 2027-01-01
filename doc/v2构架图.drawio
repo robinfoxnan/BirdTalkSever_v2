@@ -1,0 +1,226 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="snirxvJJXsNuGOC4-23J">
+    <mxGraphModel dx="1718" dy="976" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=1;arcSize=18;fontSize=13;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="700" width="574" x="1206" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeWidth=1;arcSize=18;fontSize=13;fillColor=none;" value="" vertex="1">
+          <mxGeometry height="700" width="790" x="240" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="130" width="230" x="710" y="757" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#d79b00;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#ffe6cc;" value="多个 dpvs&amp;nbsp;" vertex="1">
+          <mxGeometry height="60" width="120" x="290" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="MQ 按私聊，小群，大群使用不同的topic" vertex="1">
+          <mxGeometry height="80" width="120" x="290" y="507.5" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#6c8ebf;strokeWidth=1;arcSize=18;fontSize=13;fillColor=#dae8fc;" value="客户网关clientGate" vertex="1">
+          <mxGeometry height="40" width="120" x="290" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-4" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;fontColor=#1B1F24;" value="客户网关负责长连接，检查登录状态，登录转发，生成唯一msg_id，写MQ;&amp;nbsp; 下行推送数据；文件上传；下载文件链接生成；" vertex="1">
+          <mxGeometry height="110" width="150" x="110" y="372.5" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="dataWriter" vertex="1">
+          <mxGeometry height="40" width="120" x="290" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="130" width="380" x="310" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Redis集群：用户终端路由信息；基础信息；好友信息；" vertex="1">
+          <mxGeometry height="60" width="120" x="720" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="etcd 服务发现集群" vertex="1">
+          <mxGeometry height="40" width="120" x="860" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="&lt;h3 class=&quot;md-end-block md-heading md-focus&quot; style=&quot;box-sizing: border-box; white-space: pre-wrap; break-after: avoid-page; break-inside: avoid; orphans: 4; font-size: 1.5em; margin-top: 1rem; margin-bottom: 1rem; position: relative; line-height: 1.43; cursor: text; color: rgb(51, 51, 51); font-family: &amp;quot;Open Sans&amp;quot;, &amp;quot;Clear Sans&amp;quot;, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Arial, &amp;quot;Segoe UI Emoji&amp;quot;, sans-serif; text-align: start;&quot;&gt;&lt;span class=&quot;md-plain md-expand&quot; style=&quot;box-sizing: border-box; font-weight: normal;&quot;&gt;fanoutServer&lt;/span&gt;&lt;/h3&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="610" y="387.5" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="用户终端" vertex="1">
+          <mxGeometry height="60" width="120" x="500" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-16" edge="1" parent="1" source="PxXRh1KuXRJbFQGR0W_M-1" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;libavoidRouting=1;libavoidLanes=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.6276" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="130" />
+            </Array>
+            <mxPoint x="270" y="140" as="sourcePoint" />
+            <mxPoint x="500" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="用户终端" vertex="1">
+          <mxGeometry height="60" width="120" x="1323" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-21" edge="1" parent="1" source="PxXRh1KuXRJbFQGR0W_M-3" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;libavoidRouting=1;libavoidLanes=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" target="PxXRh1KuXRJbFQGR0W_M-1" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.7368" as="geometry">
+            <mxPoint x="70" y="430" as="sourcePoint" />
+            <mxPoint x="120" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-22" edge="1" parent="1" source="PxXRh1KuXRJbFQGR0W_M-3" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;libavoidRouting=1;libavoidLanes=1;" target="PxXRh1KuXRJbFQGR0W_M-2" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.7143" as="geometry">
+            <Array as="points" />
+            <mxPoint x="70" y="470" as="sourcePoint" />
+            <mxPoint x="120" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;fontColor=#1B1F24;" value="扇出服务，执行数据发送；需要检查目标终端所在区域执行跨区调用；" vertex="1">
+          <mxGeometry height="110" width="590" x="540" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-25" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=#B9A6F0;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F3EEFF;" value="scyllaDB集群" vertex="1">
+          <mxGeometry height="80" width="60" x="470" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-26" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=#B9A6F0;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F3EEFF;" value="mongdoDB集群" vertex="1">
+          <mxGeometry height="80" width="60" x="560" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-27" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;strokeColor=#B9A6F0;strokeWidth=1;fontSize=13;fontColor=#1B1F24;fillColor=#F3EEFF;" value="Silo集群" vertex="1">
+          <mxGeometry height="80" width="60" x="370" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="etcd 集群" vertex="1">
+          <mxGeometry height="80" width="120" x="800" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-29" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="Redis集群：群组基础信息；群组成员信息；" vertex="1">
+          <mxGeometry height="60" width="120" x="810" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-34" edge="1" parent="1" source="PxXRh1KuXRJbFQGR0W_M-6" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;libavoidRouting=1;libavoidLanes=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="PxXRh1KuXRJbFQGR0W_M-2" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.6667" as="geometry">
+            <Array as="points" />
+            <mxPoint x="130" y="570" as="sourcePoint" />
+            <mxPoint x="180" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-35" edge="1" parent="1" source="PxXRh1KuXRJbFQGR0W_M-6" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;libavoidLanes=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="PxXRh1KuXRJbFQGR0W_M-10" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.1077" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="733" />
+              <mxPoint x="500" y="733" />
+            </Array>
+            <mxPoint x="200" y="880" as="sourcePoint" />
+            <mxPoint x="310" y="930" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-45" edge="1" parent="1" source="PxXRh1KuXRJbFQGR0W_M-38" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endArrow=blockThin;endFill=1;endSize=7;libavoidRouting=1;libavoidLanes=1;" target="PxXRh1KuXRJbFQGR0W_M-13" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="608" y="504" />
+              <mxPoint x="670" y="504" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-38" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="核心服务：聊天数据查询，用户终端路由读写；" vertex="1">
+          <mxGeometry height="80" width="120" x="548" y="561" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-39" edge="1" parent="1" source="PxXRh1KuXRJbFQGR0W_M-13" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;libavoidRouting=1;libavoidLanes=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" target="PxXRh1KuXRJbFQGR0W_M-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="418" />
+              <mxPoint x="500" y="474" />
+              <mxPoint x="380" y="474" />
+            </Array>
+            <mxPoint x="110" y="590" as="sourcePoint" />
+            <mxPoint x="160" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-41" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="175" width="140" x="850" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#d79b00;strokeWidth=1;arcSize=18;fontSize=13;fillColor=#ffe6cc;" value="多个 dpvs&amp;nbsp;" vertex="1">
+          <mxGeometry height="60" width="120" x="860" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9673a6;strokeWidth=1;arcSize=18;fontSize=13;fillColor=#e1d5e7;" value="内部跨区域调用入口interGate" vertex="1">
+          <mxGeometry height="60" width="120" x="860" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-43" edge="1" parent="1" source="PxXRh1KuXRJbFQGR0W_M-38" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;libavoidRouting=1;libavoidLanes=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="PxXRh1KuXRJbFQGR0W_M-7" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.6721" as="geometry">
+            <Array as="points">
+              <mxPoint x="764" y="601" />
+              <mxPoint x="764" y="585" />
+            </Array>
+            <mxPoint x="650" y="680" as="sourcePoint" />
+            <mxPoint x="700" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-46" edge="1" parent="1" source="PxXRh1KuXRJbFQGR0W_M-13" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;libavoidRouting=1;libavoidLanes=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="486" y="403" />
+              <mxPoint x="486" y="420" />
+            </Array>
+            <mxPoint x="360" y="470" as="sourcePoint" />
+            <mxPoint x="410" y="420" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-47" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="" vertex="1">
+          <mxGeometry height="175" width="140" x="1280" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#d79b00;strokeWidth=1;arcSize=18;fontSize=13;fillColor=#ffe6cc;" value="多个 dpvs&amp;nbsp;" vertex="1">
+          <mxGeometry height="60" width="120" x="1290" y="497.5" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9673a6;strokeWidth=1;arcSize=18;fontSize=13;fillColor=#e1d5e7;" value="内部跨区域调用入口interGate" vertex="1">
+          <mxGeometry height="60" width="120" x="1290" y="572.5" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-50" edge="1" parent="1" source="PxXRh1KuXRJbFQGR0W_M-13" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;libavoidRouting=1;libavoidLanes=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="1168" y="418" />
+              <mxPoint x="1168" y="540" />
+            </Array>
+            <mxPoint x="1230" y="590" as="sourcePoint" />
+            <mxPoint x="1280" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-51" edge="1" parent="1" source="PxXRh1KuXRJbFQGR0W_M-33" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;libavoidLanes=1;exitX=0.348;exitY=0.01;exitDx=0;exitDy=0;entryX=0.75;entryY=1;entryDx=0;entryDy=0;" target="PxXRh1KuXRJbFQGR0W_M-38" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.5218" as="geometry">
+            <Array as="points">
+              <mxPoint x="789.3" y="680" />
+              <mxPoint x="638" y="680" />
+            </Array>
+            <mxPoint x="560" y="690" as="sourcePoint" />
+            <mxPoint x="610" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-52" edge="1" parent="1" source="PxXRh1KuXRJbFQGR0W_M-10" style="endArrow=classic;startArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;libavoidRouting=1;libavoidLanes=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.2308" as="geometry">
+            <Array as="points">
+              <mxPoint x="595" y="698" />
+              <mxPoint x="580" y="698" />
+            </Array>
+            <mxPoint x="530" y="690" as="sourcePoint" />
+            <mxPoint x="580" y="640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-53" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;fontStyle=1" value="&lt;h3 class=&quot;md-end-block md-heading md-focus&quot; style=&quot;box-sizing: border-box; white-space: pre-wrap; break-after: avoid-page; break-inside: avoid; orphans: 4; font-size: 1.5em; margin-top: 1rem; margin-bottom: 1rem; position: relative; line-height: 1.43; cursor: text; color: rgb(51, 51, 51); font-family: &amp;quot;Open Sans&amp;quot;, &amp;quot;Clear Sans&amp;quot;, &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Arial, &amp;quot;Segoe UI Emoji&amp;quot;, sans-serif; text-align: start;&quot;&gt;&lt;span class=&quot;md-plain md-expand&quot; style=&quot;box-sizing: border-box; font-weight: normal;&quot;&gt;fanoutServer&lt;/span&gt;&lt;/h3&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="1480" y="387.5" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-54" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="核心服务：聊天数据查询，用户终端路由读写；" vertex="1">
+          <mxGeometry height="80" width="120" x="1480" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-55" edge="1" parent="1" style="endArrow=classic;html=1;rounded=1;strokeColor=#8A94A6;strokeWidth=1.25;fontSize=11;fontColor=#5A626E;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;startSize=8;endSize=7;libavoidRouting=1;libavoidLanes=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="PxXRh1KuXRJbFQGR0W_M-53" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.5506" as="geometry">
+            <Array as="points">
+              <mxPoint x="1540" y="550" />
+            </Array>
+            <mxPoint x="1420" y="550" as="sourcePoint" />
+            <mxPoint x="1470" y="500" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-56" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;fontColor=#1B1F24;" value="redis路由信息使用第三方工具全量同步；组信息不需要；" vertex="1">
+          <mxGeometry height="110" width="430" x="810" y="900" as="geometry" />
+        </mxCell>
+        <mxCell id="PxXRh1KuXRJbFQGR0W_M-57" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;fontColor=#1B1F24;" value="跨区操作，通过每个区域的内部网关来调用后侧的服务" vertex="1">
+          <mxGeometry height="110" width="310" x="1140" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="SsnVs6GMPYjimQDQ1ahu-1" parent="1" style="text;whiteSpace=wrap;html=1;fontSize=13;fontColor=#1B1F24;" value="&lt;span style=&quot;color: rgb(15, 17, 21); font-family: quote-cjk-patch, Inter, system-ui, -apple-system, BlinkMacSystemFont, &amp;quot;Segoe UI&amp;quot;, Roboto, Oxygen, Ubuntu, Cantarell, &amp;quot;Open Sans&amp;quot;, &amp;quot;Helvetica Neue&amp;quot;, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;&quot;&gt;每个地域一个 etcd 集群，注册本机房所有服务（clientGate、dataWriter、syncServer、核心服务、interGate），interGate 从本地 etcd 拉目标服务实例列表。&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="560" x="700" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="Bz7mXqIUlIIcf7XGzMaz-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;strokeColor=#9DB8F2;strokeWidth=1;arcSize=18;fontSize=13;fontColor=#1B1F24;fillColor=#EEF4FF;" value="单点登录服务" vertex="1">
+          <mxGeometry height="80" width="120" x="600" y="220" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

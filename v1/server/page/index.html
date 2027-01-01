@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BirdTalk Js Api 测试</title>
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/google-protobuf@latest/google-protobuf.js"></script>
+    -->
+    <script src="./js/enc.js"></script>
+    <script src="./js/wsclient.js"></script>
+    <script src="./js/google-protobuf.js"></script>
+
+    <script src="./js/model/chatmsgstatus.js"></script>
+    <script src="./js/model/chatmsgtype.js"></script>
+    <script src="./js/model/chattype.js"></script>
+    <script src="./js/model/commsgtype.js"></script>
+    <script src="./js/model/encrypttype.js"></script>
+    <script src="./js/model/errormsgtype.js"></script>
+    <script src="./js/model/friendopreq.js"></script>
+    <script src="./js/model/friendopresult.js"></script>
+    <script src="./js/model/groupinfo.js"></script>
+    <script src="./js/model/groupmember.js"></script>
+    <script src="./js/model/groupoperationresulttype.js"></script>
+    <script src="./js/model/groupoperationtype.js"></script>
+    <script src="./js/model/groupopreq.js"></script>
+    <script src="./js/model/groupopresult.js"></script>
+    <script src="./js/model/msg.js"></script>
+    <script src="./js/model/msgchat.js"></script>
+    <script src="./js/model/msgchatquery.js"></script>
+    <script src="./js/model/msgchatqueryresult.js"></script>
+    <script src="./js/model/msgchatreply.js"></script>
+    <script src="./js/model/msgdownloadreply.js"></script>
+    <script src="./js/model/msgdownloadreq.js"></script>
+    <script src="./js/model/msgerror.js"></script>
+    <script src="./js/model/msgheartbeat.js"></script>
+    <script src="./js/model/msghello.js"></script>
+    <script src="./js/model/msgkeyexchange.js"></script>
+    <script src="./js/model/msgplain.js"></script>
+    <script src="./js/model/msgpriority.js"></script>
+    <script src="./js/model/msgquery.js"></script>
+    <script src="./js/model/msgqueryresult.js"></script>
+    <script src="./js/model/msguploadreply.js"></script>
+    <script src="./js/model/msguploadreq.js"></script>
+    <script src="./js/model/querydatatype.js"></script>
+    <script src="./js/model/userinfo.js"></script>
+    <script src="./js/model/useroperationtype.js"></script>
+    <script src="./js/model/useropreq.js"></script>
+    <script src="./js/model/useropresult.js"></script>
+    <script src="./js/model/syntype.js"></script>
+
+    <script src="js/spark-md5.min.js" defer></script>
+
+
+</head>
+<body>
+<div>
+    连接地址：<input type="text" id="urlInput" style="width: 400px; height: 30px;" value="wss://192.168.1.2:7817/ws?code=plain">
+    <button onclick="connectWebSocket()">连接</button>
+</div>
+
+<br>
+<div>
+    文本消息：<textarea id="msgInput" style="width: 400px; height: 80px; resize: none;">it is a test message.</textarea>
+
+    <button onclick="testSendMessage()">发送</button>
+    <button onclick="clearText()">清空</button>
+</div>
+
+<br>
+<div>
+    接收到的消息：<br><textarea id="receiveMsg" rows="15" cols="150"></textarea>
+</div>
+
+单用户操作
+<hr/>
+<div><button onclick="sendHelloMessage()">1.1hello</button>
+    <button onclick="sendExMessage1()">1.2 exchangeKey</button>
+    <button onclick="sendHelloLogin()">1.3 hello key</button>
+</div>
+<div><button onclick="sendHeart()">2.心跳</button></div>
+<div><button onclick="sendRegister()">3.1 匿名注册</button>
+    <button onclick="sendRegister1()">3.2 邮件注册</button>
+    <button onclick="sendCode()">4.发送注册验证码</button></div>
+
+
+<div><button onclick="sendLoginPwd()">5.1 用户密码登录</button>
+    <button onclick="sendLoginEmail()">5.2 邮件登录</button>
+    <button onclick="sendLoginCode()">5.3 发送登录验证码</button>
+    <button onclick="sendUserLogout()">9 退出登录</button>
+    <button onclick="sendUserUnreg()">8 注销用户</button>
+
+</div>
+<div>
+    <button onclick="sendUserInfo()">6.1 设置用户基础信息</button>
+    <button onclick="sendUserInfoEmail()">6.2 设置用户邮件或者手机</button>
+    <button onclick="sendUserInfoCode()">6.3 发送验证码</button>
+</div>
+<div>
+    <button onclick="sendLoginAdmin()">7 管理员登录</button>
+    <button onclick="sendUserDisable()">7.1 禁用用户</button>
+    <button onclick="sendUserEnable()">7.2 解锁用户</button>
+</div>
+
+
+<br>
+好友管理
+<hr/>
+<div><button onclick="findUser()">10 查找</button>
+<button onclick="addFriend()">11 添加好友（关注）</button>
+    <button onclick="listFriends()">好友列表</button>
+<button onclick="acceptFriend()">12 同意（拒绝）好友请求</button>
+</div>
+
+<div><button onclick="delFollow()">13 删除好友(关注)</button>
+<button onclick="setBlock()">14.1 拉黑</button>
+    <button onclick="unsetBlock()">14.2 解除拉黑</button>
+</div>
+
+<div><button onclick="setPermission()">15 设置权限</button>
+<button onclick="setFriendMemo()">16 设置好友备注</button></div>
+
+<br>
+群组管理
+<hr/>
+<div><button onclick="createGroup()">1 创建群组</button></div>
+<button onclick="delGroup()">2 解散群组</button>
+<button onclick="findGroup()">9 查找群</button>
+<button onclick="setGroupMemo()">3 设置信息</button></div>
+
+<div><button onclick="joinGroup()">7 请求加入</button>
+<button onclick="sendKickGUserMessage()">4 踢人</button>
+<button onclick="">5 邀请</button>
+<button onclick="sendInviteAnswerMessage()">6 应答邀请（同意，拒绝）</button>
+
+    <button onclick="sendGReqReplyMessage()">8 请求批复（群管理员）</button>
+</div>
+
+
+<div>
+<button onclick="addAdmin()">10 添加管理员</button>
+<button onclick="delAdmin()">11 删除管理员</button>
+<button onclick="">12 转让群主</button>
+<button onclick="setGroupMemberInfo()">13 设置自身备注等信息</button>
+<button onclick="quitGroup()">17 退群</button>
+    <button onclick="queryUing()">18 查询自己所在的所有群</button>
+</div>
+
+<div><button onclick="findGroupMembers()">14 搜索群内成员 </button></div>>
+<br>
+私聊消息
+<hr/>
+<div><button onclick="p2pChat()">1 普通文本消息</button></div>
+<div><button onclick="getP2pHistory()">2 私聊消息同步</button></div>
+<br>
+群组消息
+<hr/>
+<div><button onclick="sendToGroup()">1 普通文本消息</button></div>
+<div><button onclick="getGroupHistory()">2 群消息同步</button></div>
+
+<br>
+上传文件消息
+<input type="file" id="fileInput" />
+<p id="hashOutput"></p>
+<button onclick="uploadFile()">Upload</button>
+<hr/>
+
+<br>
+下载文件消息
+<hr/>
+
+<script>
+    var client = null;
+
+    function onConnected(){
+        console.log("WebSocket connected");
+        showMessage("WebSocket connected\n");
+    }
+
+    function onDisConnected(){
+        console.log("WebSocket disconnected");
+    }
+
+    function onMessage(message){
+        console.log("Received message callback:", message);
+        showMessage(message);
+    }
+
+    function onError(error){
+        console.error("WebSocket error:", error);
+        showMessage(error);
+    }
+    function onProgress(message){
+        showMessage(message);
+    }
+
+    function clearText(){
+        const receiveMsgTextarea = document.getElementById("receiveMsg");
+        receiveMsgTextarea.value = "";
+    }
+
+
+    function connectWebSocket() {
+
+        try {
+            //创建 WsClient 实例并连接 WebSocket，并传递回调函数
+            if (client === null || client === undefined || !client.isOpen()) {
+                const url = document.getElementById("urlInput").value;
+
+                client = new WsClient(
+                    "MyClient",
+                    url,
+                    onMessage,
+                    onConnected,
+                    onDisConnected,
+                    onError,
+                    onProgress
+                );
+            }
+            client.connect();
+        } catch (e) {
+            console.log(e);
+        }
+    }
+
+    function showMessage(str){
+        const receiveMsgTextarea = document.getElementById("receiveMsg");
+        receiveMsgTextarea.value += str + "\n";
+    }
+
+    function testSendMessage() {
+        //showMessage("click")
+        const msgInput = document.getElementById("msgInput");
+        const msg = msgInput.value;
+        // 发送消息
+        if (client){
+            client.sendWs(msg)
+        }
+        //msgInput.value = ""; // 清空输入框
+    }
+
+
+
+    function printByteArray(byteArray) {
+        var hexString = '';
+        for (var i = 0; i < byteArray.length; i++) {
+            var hex = (byteArray[i] & 0xff).toString(16);
+            hex = (hex.length === 1) ? '0' + hex : hex;
+            hexString += hex + ' ';
+        }
+        console.log(hexString.trim());
+    }
+
+
+    // 1.hello包
+    function sendHelloMessage(){
+        if (client){
+            client.sendHello();
+        }
+    }
+
+    function sendHelloLogin(){
+        if (client){
+           client.sendHello();
+        }
+    }
+
+    // 2 心跳包
+    function sendHeartMessage(){
+        if (client){
+            client.sendHeart();
+        }
+    }
+
+    // 发送秘钥交换
+    function sendExMessage1(){
+        if (client){
+            client.sendExchange1();
+        }
+    }
+
+
+    //  3. 注册申请
+    function sendRegister(){
+        if (client) {
+            client.sendRegisterMessage("robin", "123456", "", "anonymous"); // 调用类的成员函数
+        }
+    };
+
+
+
+    function sendRegister1(){
+        if (client) {
+            client.sendRegisterMessage("robin", "123456", "robin-fox@sohu.com", "email"); // 调用类的成员函数
+        }
+    };
+
+    // 4. 发送验证码
+    function sendCode() {
+        if (client) {
+            client.sendCodeMessage("robin-fox@sohu.com");
+        }
+    };
+
+    // 5.1 用户密码登录申请
+    function sendLoginPwd () {
+        if (client) {
+            client.sendLoginMessage("id", 10003, "123456");
+        }
+    };
+
+
+
+    // 5.2 用户邮箱登录申请
+    function  sendLoginEmail() {
+        if (client) {
+            client.sendLoginMessage("email", "robin-fox@sohu.com", "");
+        }
+    };
+
+    // 5.3 邮箱登录验证码
+    function sendLoginCode (){
+        if (client) {
+            client.sendLoginCodeMessage("email", "robin-fox1@sohu.com", "12345");
+        }
+    };
+
+    // 6.1 设置用户的各种信息
+    function  sendUserInfo (){
+        if (client) {
+            client.sendUserInfoMessage();
+        }
+    };
+
+    function  sendUserInfoEmail (){
+        if (client) {
+            client.sendUserInfoMessage1();
+        }
+    };
+
+    // 6.2 设置用户的各种信息验证码
+    function  sendUserInfoCode() {
+        if (client) {
+            client.sendUserInfoCodeMessage("12345");
+        }
+    };
+
+    // 管理员登录
+    function sendLoginAdmin(){
+        if (client) {
+            client.sendLoginMessage("id", 1, "password123");
+        }
+    }
+
+    // 7.1 禁用用户
+    function  sendUserDisable () {
+        if (client) {
+            client.sendUserDisableMessage();
+        }
+    };
+
+    // 7.2 解禁用户
+    function sendUserEnable (){
+        if (client) {
+            client.sendUserEnableMessage();
+        }
+    };
+
+    // 8. 注销用户
+    function  sendUserUnreg() {
+        if (client) {
+            client.sendUserUnregMessage();
+        }
+    };
+
+    // 9. 退出登录
+    function  sendUserLogout() {
+        if (client) {
+            client.sendUserLogoutMessage();
+        }
+    };
+    ///////////////////////////////////////////////////////////////////////////////////
+    // 好友相关操作
+    // 10. 搜索用户
+    function findUser(){
+        if (client) {
+            client.sendFriendFindMessage("id", "10004");
+            //client.sendFriendFindMessage("name", "robin");
+            //client.sendFriendFindMessage("email", "john@example.com");
+            //client.sendFriendFindMessage("phone", "456789");
+        }
+    }
+
+    // 11 添加好友
+    function  addFriend(){
+        if (client) {
+            client.sendFriendAddMessage(10004);
+        }
+    }
+
+    // 13删除关注
+    function delFollow(){
+        client.sendRemoveFollow(10004);
+    }
+
+    function setBlock(){
+        client.sendBlockFollow(10004);
+    }
+
+    function unsetBlock(){
+        client.sendUnBlockFollow(10004);
+    }
+
+    function setPermission(){
+        client.sendSetPermission(10004, "7")
+    }
+
+    function setFriendMemo(){
+        client.sendSetFriendMemo(10003, "fans", "momo——粉丝")
+    }
+
+    function listFriends(){
+        client.sendListFriend("fans");
+        client.sendListFriend("follows");
+    }
+    /////////////////////////////////////////////////////////
+
+    //1 创建组
+    function  createGroup(){
+        client.sendCrateGroupMessage("一个测试群", "public")
+    }
+    function findGroup(){
+        // client.sendFindGroupMessage("1002");
+        client.sendFindGroupMessage("画画");
+    }
+
+    function  delGroup(){
+
+    }
+
+    // 设置基础信息
+    function setGroupMemo(){
+        client.sendSetgroupMemo(1008, ["画画", "化妆"], "简介。。。", "图标链接")
+    }
+
+    // 申请加入群
+    function joinGroup(){
+        client.sendJoinGroupReq(1008);
+    }
+
+    //
+    function findGroupMembers(){
+        client.sendListGroupMemberMessage(1008);
+    }
+
+    // 添加管理员
+    function addAdmin(){
+        client.sendAddGroupAdminMessage(1008);
+    }
+
+    function delAdmin(){
+        client.sendRemoveGroupAdminMessage(1008);
+    }
+    // 更改昵称
+    function setGroupMemberInfo(){
+        client.sendSetGroupMemberNickMessage(1008, "东方不败1");
+    }
+
+    function quitGroup(){
+        client.sendQuitGroupMessage(1008);
+    }
+    
+    function queryUing() {
+        client.sendUingMessage();
+    }
+
+
+    // 引入 spark-md5 库
+    //import SparkMD5 from 'spark-md5';
+
+
+    async function uploadFile() {
+
+        const hashOutput = document.getElementById('hashOutput');
+        const fileInput = document.getElementById('fileInput');
+        const file = fileInput.files[0];
+        if (!file) {
+            alert('Please choose a file.');
+            return;
+        }
+
+        const chunkSize = 1024 * 1024; // 1MB chunks
+        await  client.startUploadFile(file, chunkSize);
+
+    }
+
+    // 发送私聊消息
+    function p2pChat(){
+        client.sendP2pMessage("10004", "10003", "hello, have a nice day!");
+    }
+
+    // 发送应答
+    function p2pReply(){
+
+    }
+
+    // 发送群聊消息
+    function sendToGroup(){
+        client.sendGroupMessage("10004", "1008", "hello, have a nice day!")
+    }
+
+    //
+    function getP2pHistory(){
+        client.sendSynP2pChatHistory();
+    }
+
+    function getGroupHistory(){
+        client.sendSynGroupChatHistory("1008");
+    }
+
+</script>
+</body>
+</html>

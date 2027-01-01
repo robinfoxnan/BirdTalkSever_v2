@@ -1,0 +1,151 @@
+syntax = "proto3";
+
+package birdtalk.v2;
+
+option go_package = "birdtalk/v2/pb;pb";
+
+enum UserOperationType {
+  USER_NONE = 0;
+  REGISTER_USER = 1;
+  UNREGISTER_USER = 2;
+  DISABLE_USER = 3;
+  RECOVER_USER = 4;
+  SET_USER_INFO = 5;
+  REAL_NAME_VERIFICATION = 6;
+  FIND_USER = 9;
+}
+
+message UserInfo {
+  int64 user_id = 1 [jstype = JS_STRING];
+  string user_name = 2;
+  string nick_name = 3;
+  string email = 4;
+  string phone = 5;
+  string gender = 6;
+  int32 age = 7;
+  string region = 8;                         // 资料地区，非机房归属
+  string icon = 9;
+  string intro = 10;
+  int64 follows = 11 [jstype = JS_STRING];
+  int64 fans = 12 [jstype = JS_STRING];
+  string home_region = 13;                   // 用户数据归属地
+  map<string, string> params = 20;           // status、friendaddmode、friendaddanswer、pwd_hash 等
+  map<string, string> privacy = 21;
+}
+
+message UserOpReq {
+  UserOperationType operation = 1;
+  UserInfo user = 2;
+  int64 send_id = 3 [jstype = JS_STRING];
+  int64 msg_id = 4 [jstype = JS_STRING];     // 服务端转发时填写
+  map<string, string> params = 5;            // mode/value/permission/memo/code 等
+}
+
+message UserOpResult {
+  UserOperationType operation = 1;
+  string result = 2;                         // ok / reject / question / wait / fail
+  string status = 3;                         // waitcode / needlogin / ok
+  repeated UserInfo users = 4;
+  int64 send_id = 5 [jstype = JS_STRING];
+  int64 msg_id = 6 [jstype = JS_STRING];
+  map<string, string> params = 7;
+}
+
+// 好友/通信簿操作类型：数值与 v1/proto/user.proto 中对应条目保持一致
+enum FriendOperationType {
+  FRIEND_NONE = 0;
+  ADD_FRIEND = 10;
+  APPROVE_FRIEND = 11;
+  REMOVE_FRIEND = 12;
+  BLOCK_FRIEND = 13;
+  UNBLOCK_FRIEND = 14;
+  SET_FRIEND_PERMISSION = 15;
+  SET_FRIEND_MEMO = 16;
+  LIST_FRIENDS = 17;
+  LIST_FOLLOWS = 18;
+  LIST_FANS = 19;
+}
+
+// 好友操作请求消息
+message FriendOpReq {
+  FriendOperationType operation = 1;
+  UserInfo user = 2;                         // 目标用户；LIST_* 时为分页起始游标
+  int64 send_id = 3 [jstype = JS_STRING];
+  int64 msg_id = 4 [jstype = JS_STRING];     // 服务端转发时填写
+  map<string, string> params = 5;            // mode/value/permission/memo/cursor/ref_event_id 等
+}
+
+// 好友操作结果消息
+message FriendOpResult {
+  FriendOperationType operation = 1;
+  string result = 2;                         // ok / reject / question / wait / fail
+  UserInfo user = 3;                         // 消息发起者
+  repeated UserInfo users = 4;
+  int64 send_id = 5 [jstype = JS_STRING];
+  int64 msg_id = 6 [jstype = JS_STRING];     // = chatuser.user_op_log.event_id
+  map<string, string> params = 7;            // direction=in|out、limit、expire_tm
+}
+
+// 群组管理 / 群成员管理操作
+message GroupMember {
+  int64 user_id = 1 [jstype = JS_STRING];
+  string nick = 2;
+  string icon = 3;
+  string role = 4;                           // o(群主)/a(管理员)/r(只读)/u(读写)
+  string home_region = 5;
+  int64 group_id = 6 [jstype = JS_STRING];
+  map<string, string> params = 7;
+}
+
+message GroupInfo {
+  int64 group_id = 1 [jstype = JS_STRING];
+  repeated string tags = 2;
+  string group_name = 3;
+  string group_type = 4;                     // chat / channel
+  int64 member_count = 5;                    // 群规模，供 clientGate 选 ingress Topic
+  string home_region = 6;
+  map<string, string> params = 7;            // visibility、jointype、joinquestion、joinanswer、brief、icon
+}
+
+enum GroupOperationType {
+  GROUP_NONE = 0;
+  GROUP_CREATE = 1;
+  GROUP_DISSOLVE = 2;
+  GROUP_SET_INFO = 3;
+  GROUP_KICK_MEMBER = 4;
+  GROUP_INVITE_REQUEST = 5;
+  GROUP_INVITE_ANSWER = 6;
+  GROUP_JOIN_REQUEST = 7;
+  GROUP_JOIN_ANSWER = 8;
+  GROUP_QUIT = 9;
+  GROUP_ADD_ADMIN = 10;
+  GROUP_DEL_ADMIN = 11;
+  GROUP_TRANSFER_OWNER = 12;
+  GROUP_SET_MEMBER_INFO = 13;
+  GROUP_SEARCH = 14;
+  GROUP_SEARCH_MEMBER = 15;
+  GROUP_LIST_IN = 16;
+}
+
+message GroupOpReq {
+  GroupOperationType operation = 1;
+  GroupMember req_mem = 2;
+  GroupInfo group = 3;
+  repeated GroupMember members = 4;
+  int64 send_id = 6 [jstype = JS_STRING];
+  int64 msg_id = 7 [jstype = JS_STRING];
+  map<string, string> params = 8;            // ref_event_id、answer、invite_code 等
+}
+
+message GroupOpResult {
+  GroupOperationType operation = 1;
+  GroupMember req_mem = 2;
+  string result = 3;                         // ok / refuse / wait / fail
+  string detail = 4;
+  GroupInfo group = 5;
+  int64 send_id = 6 [jstype = JS_STRING];
+  int64 msg_id = 7 [jstype = JS_STRING];     // = 操作日志 event_id
+  repeated GroupMember members = 8;
+  repeated GroupInfo groups = 10;
+  map<string, string> params = 9;            // direction=in|out、expire_tm 等
+}

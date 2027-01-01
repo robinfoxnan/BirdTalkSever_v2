@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package birdtalk.v2;
+
+option go_package = "birdtalk/v2/pb;pb";
+
+message FileReq {
+  string action = 1;                        // request_upload / complete_upload / request_download
+  string file_name = 2;
+  int64 file_size = 3 [jstype = JS_STRING];
+  string hash_type = 4;                     // sha256
+  string hash_code = 5;                     // 秒传凭据（server_sse 为明文哈希，client_e2ee 为密文哈希）
+  string mime_type = 6;
+  int64 owner_ref = 7 [jstype = JS_STRING]; // 0=通用，uid=私聊文件，gid=群文件
+  int32 chunk_index = 8;
+  int32 chunk_count = 9;
+  map<string, string> params = 30;          // enc_mode=server_sse|client_e2ee 等
+}
+
+message FileResp {
+  string result = 1;                        // ok / sameok / chunkok / fileok / fail
+  string detail = 2;
+  string resource_id = 3;                   // Silo 对象 ID，消息体 params["resource_id"] 引用
+  string upload_url = 4;                    // 预签名 PUT，直传 Silo
+  string download_url = 5;                  // CDN 短期签名 URL（绑定 uid + 过期时间）
+  int64 expires_at = 6 [jstype = JS_STRING];
+  map<string, string> params = 30;
+}

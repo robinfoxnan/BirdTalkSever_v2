@@ -1,0 +1,88 @@
+syntax = "proto3";
+
+package birdtalk.v2;
+
+option go_package = "birdtalk/v2/pb;pb";
+
+// 非对称算法能力：身份验签与密钥封装/协商可分别选择，不再限定 RSA
+enum PubKeyAlgo {
+  PUB_KEY_ALGO_UNSPECIFIED = 0;
+  RSA_2048 = 1;    // RSA-PSS(SHA-256) 验签；RSA-OAEP 封装（兼容 v1 客户端）
+  ECDSA_P256 = 2;  // ECDSA P-256 + SHA-256 验签；配合 ECDH P-256 封装
+  ED25519 = 3;     // Ed25519 验签；配合 X25519 封装
+  SM2 = 4;         // SM2 签名/加密（可选，需国密合规场景开启）
+}
+
+enum DhCurve {
+  DH_CURVE_UNSPECIFIED = 0;
+  DH_P256 = 1;     // ECDH P-256
+  DH_X25519 = 2;   // X25519
+}
+
+message MsgHello {
+  string client_id = 1;
+  string version = 2;
+  string platform = 3;                       // android/ios/web/pc/bot
+  string stage = 4;                          // client_hello / server_hello
+  int64 key_print = 5 [jstype = JS_STRING];  // 共享密钥指纹，如果存在则免登录
+  string region_hint = 6;                    // 客户端期望接入地域（DNS/协商记录）
+  int64 pub_print = 7 [jstype = JS_STRING];  // 自己的公钥指纹（不绑定具体算法），也可用于公私钥登录
+  string key_algo = 8;                       // 首选非对称算法：rsa_2048 / ecdsa_p256 / ed25519 / sm2
+  map<string, string> params = 30;           // check_token_data、lang、country_code、supported_key_algos、dh_curves
+}
+
+message MsgHeartBeat {
+  int64 tm = 1 [jstype = JS_STRING];
+  int64 last_ack_msg_id = 2 [jstype = JS_STRING]; // 仅保活/活性检测，同步游标另走 SyncQuery
+}
+
+// 沿用 v1 四阶段 DH 握手，算法由双方协商；服务端用协商的签名算法防中间人
+message MsgKeyExchange {
+  int64 key_print = 1 [jstype = JS_STRING];
+  int64 pub_print = 2 [jstype = JS_STRING];  // SHA256(alg_id || SPKI_DER) 低 64 位
+  int32 stage = 3;                           // 1..4
+  bytes temp_key = 4;                        // 临时密钥封装密文：RSA-OAEP 或 ECDH-ES/HKDF 派生 AEAD
+  bytes pub_key = 5;                         // 临时 DH 公钥（SPKI / raw 32B）
+  string enc_type = 6;                       // chacha20 / aes-ctr / twofish
+  string status = 7;                         // ok / fail
+  string detail = 8;
+  string key_algo = 9;                       // 协商后的身份签名算法，见 PubKeyAlgo
+  string dh_curve = 10;                      // 协商后的密钥协商曲线，见 DhCurve
+  bytes nonce = 11;                          // 一次性挑战串，防重放
+  bytes signature = 12;                      // 对 nonce|pub_key|temp_key|key_print 的签名
+}
+
+enum AuthMode {
+  AUTH_MODE_UNSPECIFIED = 0;
+  AUTH_MODE_PASSWORD = 1;
+  AUTH_MODE_EMAIL_CODE = 2;
+  AUTH_MODE_PHONE_CODE = 3;
+  AUTH_MODE_REFRESH = 4;
+  AUTH_MODE_KEYPRINT = 5;     // v1 免密指纹凭据
+  AUTH_MODE_PUBKEY = 6;       // 公私钥签名登录（用户/机器人通用）
+  AUTH_MODE_BOT_CODE = 7;     // 机器人授权码
+}
+
+message MsgAuth {
+  AuthMode mode = 1;
+  string account = 2;                        // uid / username / email / phone / bot_id
+  string credential = 3;                     // 口令输入 / 验证码 / refresh_token；公私钥登录时为 base64 签名串
+  string device_id = 4;
+  string client_id = 5;
+  string action = 6;                         // login / challenge / refresh / logout / kick_device
+  int64 target_session_id = 7 [jstype = JS_STRING];
+  map<string, string> params = 30;           // 公私钥登录携带 key_algo、pub_print、nonce、signature
+}
+
+message MsgAuthResult {
+  string result = 1;                         // ok / waitcode / fail
+  string status = 2;                         // loginok / needlogin / unregok / disabled / waitcode
+  string access_token = 3;
+  string refresh_token = 4;
+  int64 uid = 5 [jstype = JS_STRING];
+  int64 terminal_session_id = 6 [jstype = JS_STRING];
+  int64 expires_at = 7 [jstype = JS_STRING];
+  string home_region = 8;
+  string nonce = 9;                          // action=challenge 时下发的一次性挑战串（TTL 60s）
+  map<string, string> params = 30;
+}

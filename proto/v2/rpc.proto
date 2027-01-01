@@ -1,0 +1,192 @@
+syntax = "proto3";
+
+package birdtalk.v2;
+
+option go_package = "birdtalk/v2/pb;pb";
+
+import "v2/auth.proto";
+import "v2/chat.proto";
+import "v2/client.proto";
+import "v2/user.proto";
+
+// 所有内部 RPC 请求的公共头；Kitex/gRPC 拦截器自动传播 W3C traceparent
+message RpcContext {
+  string trace_id = 1;
+  string request_id = 2;
+  int64 uid = 3 [jstype = JS_STRING];
+  int64 terminal_session_id = 4 [jstype = JS_STRING];
+  string device_id = 5;
+  int32 protocol_version = 6;
+  string source_region = 7;
+  string owner_id = 8;
+  uint64 owner_epoch = 9;
+}
+
+// ---------------- ssoServer ----------------
+message AuthRequest {
+  RpcContext ctx = 1;
+  MsgAuth auth = 2;
+}
+message AuthResponse {
+  RpcContext ctx = 1;
+  MsgAuthResult result = 2;
+  ErrCode err_code = 3;
+  string detail = 4;
+}
+message VerifyTokenRequest {
+  RpcContext ctx = 1;
+  string access_token = 2;
+}
+message VerifyTokenResponse {
+  bool ok = 1;
+  int64 uid = 2 [jstype = JS_STRING];
+  int64 terminal_session_id = 3 [jstype = JS_STRING];
+  string device_id = 4;
+  string home_region = 5;
+  ErrCode err_code = 6;
+}
+message RefreshRequest {
+  RpcContext ctx = 1;
+  string refresh_token = 2;
+}
+message RevokeRequest {
+  RpcContext ctx = 1;
+  int64 uid = 2 [jstype = JS_STRING];
+  int64 terminal_session_id = 3 [jstype = JS_STRING];
+  string reason = 4;
+}
+message RevokeResponse {
+  bool ok = 1;
+  ErrCode err_code = 2;
+}
+service SsoService {
+  rpc Auth(AuthRequest) returns (AuthResponse);
+  rpc VerifyToken(VerifyTokenRequest) returns (VerifyTokenResponse);
+  rpc Refresh(RefreshRequest) returns (AuthResponse);
+  rpc RevokeSession(RevokeRequest) returns (RevokeResponse);
+}
+
+// ---------------- clientGate（下行推送入口） ----------------
+message TargetTerminal {
+  int64 terminal_session_id = 1 [jstype = JS_STRING];
+  string device_id = 2;
+  string gateway_id = 3;
+}
+message DeliverPushRequest {
+  RpcContext ctx = 1;
+  int64 to_uid = 2 [jstype = JS_STRING];
+  repeated TargetTerminal terminals = 3;
+  bytes msg_payload = 4;      // 序列化后的 Msg（PushNotify 或 StateEvent）
+  string owner_id = 5;
+}
+message DeliverPushResponse {
+  ErrCode err_code = 1;       // ROUTE_MISS 场景用 ERR_OWNER_UNAVAILABLE / params 标记
+  repeated int64 missed_terminal_ids = 2 [jstype = JS_STRING];
+}
+message KickOfflineRequest {
+  RpcContext ctx = 1;
+  int64 uid = 2 [jstype = JS_STRING];
+  int64 terminal_session_id = 3 [jstype = JS_STRING];
+  string reason = 4;
+}
+message KickOfflineResponse {
+  bool ok = 1;
+}
+service CoreGateService {
+  rpc DeliverPush(DeliverPushRequest) returns (DeliverPushResponse);
+  rpc KickOffline(KickOfflineRequest) returns (KickOfflineResponse);
+}
+
+// ---------------- coreServer ----------------
+message OwnerRouteRequest {
+  RpcContext ctx = 1;
+  string domain = 2;          // user/p2p_conv/group_conv/...
+  int64 entity_id = 3 [jstype = JS_STRING];
+}
+message OwnerRouteResponse {
+  string owner_id = 1;
+  uint64 owner_epoch = 2;
+  string target_region = 3;
+  ErrCode err_code = 4;
+}
+message RouteRegisterRequest {
+  RpcContext ctx = 1;
+  int64 uid = 2 [jstype = JS_STRING];
+  int64 terminal_session_id = 3 [jstype = JS_STRING];
+  string gateway_id = 4;
+  string instance_id = 5;
+  int64 version = 6;
+  uint64 owner_epoch = 7;
+  string region = 8;
+  int32 ttl_sec = 9;
+}
+message RouteRegisterResponse {
+  bool ok = 1;
+  int64 version = 2;
+  ErrCode err_code = 3;
+}
+message RouteUnregisterRequest {
+  RpcContext ctx = 1;
+  int64 uid = 2 [jstype = JS_STRING];
+  int64 terminal_session_id = 3 [jstype = JS_STRING];
+  int64 version = 4;
+  string instance_id = 5;
+  string gateway_id = 6;
+}
+message RouteUnregisterResponse {
+  bool ok = 1;
+}
+message SyncQueryRequest {
+  RpcContext ctx = 1;
+  SyncQuery query = 2;
+}
+message SyncQueryResponse {
+  SyncResult result = 1;
+  ErrCode err_code = 2;
+}
+message PersistUserViewRequest {
+  RpcContext ctx = 1;
+  ChatMessage chat = 2;
+  int64 owner_uid = 3 [jstype = JS_STRING];
+  int64 peer_uid = 4 [jstype = JS_STRING];
+  int64 conv_seq = 5 [jstype = JS_STRING];
+}
+message PersistUserViewResponse {
+  bool ok = 1;
+  int64 written_position = 2 [jstype = JS_STRING];
+  ErrCode err_code = 3;
+}
+message GroupMetaRequest {
+  RpcContext ctx = 1;
+  int64 group_id = 2 [jstype = JS_STRING];
+}
+message GroupMetaResponse {
+  GroupInfo group = 1;
+  bool found = 2;
+  ErrCode err_code = 3;
+}
+service CoreService {
+  rpc GetOwnerRoute(OwnerRouteRequest) returns (OwnerRouteResponse);
+  rpc RegisterRoute(RouteRegisterRequest) returns (RouteRegisterResponse);
+  rpc UnregisterRoute(RouteUnregisterRequest) returns (RouteUnregisterResponse);
+  rpc SyncQuery(SyncQueryRequest) returns (SyncQueryResponse);
+  rpc PersistUserView(PersistUserViewRequest) returns (PersistUserViewResponse);
+  rpc GetGroupMeta(GroupMetaRequest) returns (GroupMetaResponse);
+}
+
+// ---------------- interGate ----------------
+message ForwardRequest {
+  string target_region = 1;      // cn_hz / cn_sn / cn_hb
+  string target_service = 2;     // coreServer / clientGate / fileService ...
+  string method = 3;
+  bytes payload = 4;             // 原始请求序列化字节（透传）
+  RpcContext ctx = 5;
+}
+message ForwardResponse {
+  int32 code = 1;                // ErrCode
+  string detail = 2;
+  bytes payload = 3;
+}
+service InterGateProxy {
+  rpc Forward(ForwardRequest) returns (ForwardResponse);
+}
